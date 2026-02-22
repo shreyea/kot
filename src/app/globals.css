@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── Vibrant Restaurant Palette ── */
+  --color-background: #F5F5F5;
+  --color-foreground: #1A1C1B;
+  --color-cream: #F5F5F5;
+  --color-cream-dark: #EBEBEB;
+
+  /* Brand Colors — Vibrant & Fun */
+  --color-ruby: #E24A5D;
+  --color-ruby-light: #E8637A;
+  --color-ruby-dark: #C73A4D;
+  --color-teal: #70B897;
+  --color-teal-light: #AEE0CE;
+  --color-teal-dark: #5A9A7D;
+  --color-gold: #F2D43D;
+  --color-gold-light: #F5DE64;
+  --color-gold-dark: #D4B830;
+  --color-mint: #AEE0CE;
+  --color-dark: #1A1C1B;
+  --color-charcoal: #1A1C1B;
+
+  /* Legacy compatibility aliases */
+  --color-burgundy: #E24A5D;
+  --color-burgundy-light: #E8637A;
+  --color-burgundy-dark: #C73A4D;
+  --color-terracotta: #E24A5D;
+  --color-mustard: #F2D43D;
+  --color-forest: #70B897;
+  --color-sage: #AEE0CE;
+  --color-maroon: #E24A5D;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Lora", serif;
+  --font-accent: "Outfit", sans-serif;
+}
+
+/* Custom properties for fine-grained control */
+:root {
+  --max-width: 1440px;
+}
+
+/* Smooth scrolling handled by Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grain overlay - more subtle */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Section transitions */
+.section-padding {
+  padding-top: clamp(5rem, 10vw, 10rem);
+  padding-bottom: clamp(5rem, 10vw, 10rem);
+}
+
+/* Magnetic button hover effect utility */
+.btn-magnetic {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Subtle highlights */
+.text-glow {
+  text-shadow: 0 0 20px rgba(184, 150, 45, 0.2);
+}
+
+/* Custom focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 4px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-teal);
+  border-radius: 10px;
+}
+
+/* Hide scrollbar for horizontal scroll areas */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Light form placeholder styling */
+input::placeholder,
+textarea::placeholder {
+  color: rgba(26, 28, 27, 0.25);
+}
