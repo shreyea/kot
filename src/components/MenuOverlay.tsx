@@ -178,6 +178,7 @@ export default function MenuOverlay({
                     {/* Scrollable wrapper — plain div, no framer motion interference */}
                     <div
                         className="absolute inset-0 overflow-y-auto"
+                        data-lenis-prevent
                         style={{ WebkitOverflowScrolling: "touch", overscrollBehavior: "contain" }}
                     >
                         {/* ── Sticky Header ── */}
